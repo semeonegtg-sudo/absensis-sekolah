@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <title>Presensi Face ID</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
     video { transform: scaleX(-1); }
     .hidden { display: none !important; }
     .menu-active {
@@ -23,7 +24,7 @@
 
   <!-- LOADING OVERLAY -->
   <div id="loading" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
-    <div class="bg-white px-7 py-6 rounded-2xl shadow-2xl text-center border border-slate-100">
+    <div class="bg-white px-7 py-6 rounded-2xl shadow-2xl text-center border border-slate-100 mx-4">
       <i class="fa-solid fa-spinner fa-spin text-3xl text-blue-600 mb-2"></i>
       <p id="loading-text" class="text-sm font-medium text-slate-700">Memproses...</p>
     </div>
@@ -31,8 +32,8 @@
 
   <!-- LOGIN VIEW -->
   <div id="view-login" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100">
-    <div class="bg-white/95 backdrop-blur w-full max-w-md rounded-3xl shadow-xl border border-white p-8">
-      <div class="text-center mb-7">
+    <div class="bg-white/95 backdrop-blur w-full max-w-md rounded-3xl shadow-xl border border-white p-6 sm:p-8">
+      <div class="text-center mb-6">
         <div class="w-20 h-20 mx-auto rounded-2xl bg-slate-50 border border-slate-100 p-2 shadow-sm mb-4 flex items-center justify-center">
           <img id="login-logo" src="https://elearning.smadita.sch.id/pluginfile.php/1/core_admin/logocompact/300x300/1734342262/Logo%20SMADITA%20HD%20PNG-2.png" alt="Logo Lembaga" class="w-full h-full object-contain">
         </div>
@@ -47,17 +48,17 @@
           <label class="block text-sm font-medium text-slate-700 mb-1.5">Username / NIS</label>
           <div class="relative">
             <i class="fa-solid fa-user text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
-            <input type="text" id="login-username" required autocomplete="username" class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-slate-50 focus:bg-white transition" placeholder="Contoh: admin, pegawai, atau 12345">
+            <input type="text" id="login-username" required autocomplete="username" class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-slate-50 focus:bg-white transition text-sm" placeholder="Contoh: admin, pegawai, atau 12345">
           </div>
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
           <div class="relative">
             <i class="fa-solid fa-lock text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
-            <input type="password" id="login-password" required autocomplete="current-password" class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-slate-50 focus:bg-white transition" placeholder="Masukkan password">
+            <input type="password" id="login-password" required autocomplete="current-password" class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-slate-50 focus:bg-white transition text-sm" placeholder="Masukkan password">
           </div>
         </div>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3 rounded-xl shadow-md shadow-blue-600/20 transition">
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3 rounded-xl shadow-md shadow-blue-600/20 transition text-sm">
           <i class="fa-solid fa-right-to-bracket mr-2"></i>Masuk ke Aplikasi
         </button>
       </form>
@@ -66,19 +67,19 @@
   </div>
 
   <!-- APP LAYOUT -->
-  <div id="view-app" class="hidden min-h-screen flex flex-col md:flex-row">
+  <div id="view-app" class="hidden min-h-screen w-full flex flex-col md:flex-row">
     <!-- MOBILE HEADER -->
-    <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5 overflow-hidden">
-        <button type="button" onclick="toggleSidebar(true)" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition">
+    <header class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-2 w-full">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleSidebar(true)" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition flex-shrink-0">
           <i class="fa-solid fa-bars"></i>
         </button>
-        <div class="truncate">
+        <div class="min-w-0">
           <h2 id="mobile-page-title" class="font-bold text-sm text-slate-900 truncate">Dashboard</h2>
           <p id="mobile-instansi" class="text-[11px] text-slate-500 truncate">SMAs Diponegoro Tumpang</p>
         </div>
       </div>
-      <span id="mobile-role-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100"></span>
+      <span id="mobile-role-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100 flex-shrink-0"></span>
     </header>
 
     <!-- MOBILE BACKDROP -->
@@ -86,15 +87,15 @@
 
     <!-- SIDEBAR -->
     <aside id="app-sidebar" class="fixed md:sticky top-0 left-0 z-40 h-screen w-72 md:w-64 bg-slate-900 text-slate-100 flex-shrink-0 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out shadow-xl md:shadow-none">
-      <div class="p-5 border-b border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
           <img id="nav-logo" src="https://elearning.smadita.sch.id/pluginfile.php/1/core_admin/logocompact/300x300/1734342262/Logo%20SMADITA%20HD%20PNG-2.png" alt="Logo Lembaga" class="w-10 h-10 rounded-xl bg-white p-1 object-contain flex-shrink-0">
-          <div class="overflow-hidden">
+          <div class="min-w-0">
             <h2 id="nav-instansi" class="font-bold text-sm text-white truncate">Presensi Face ID</h2>
             <p id="nav-user-role" class="text-xs text-slate-400 truncate"></p>
           </div>
         </div>
-        <button type="button" onclick="toggleSidebar(false)" class="md:hidden w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+        <button type="button" onclick="toggleSidebar(false)" class="md:hidden w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center flex-shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -110,15 +111,21 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto overflow-y-auto">
+    <main class="flex-1 min-w-0 w-full p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+
       <!-- SISWA: RIWAYAT PRESENSI -->
       <section id="tab-riwayat" class="hidden">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-          <div class="mb-5">
-            <h2 class="text-xl font-bold text-slate-900">Riwayat Presensi Saya</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Daftar kehadiran Anda yang telah diverifikasi melalui menu Scan Wajah.</p>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+          <div class="mb-4">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Riwayat Presensi Saya</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Daftar kehadiran Anda yang telah diverifikasi melalui Scan Wajah.</p>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-100">
+
+          <!-- TAMPILAN HP (CARD) -->
+          <div id="cards-riwayat" class="md:hidden space-y-2.5"></div>
+
+          <!-- TAMPILAN DESKTOP (TABLE) -->
+          <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-slate-600 uppercase text-xs">
                 <tr>
@@ -136,43 +143,50 @@
 
       <!-- ADMIN & PEGAWAI: DASHBOARD -->
       <section id="tab-dashboard" class="hidden">
-        <div class="mb-5">
-          <h2 class="text-2xl font-bold text-slate-900">Dashboard</h2>
-          <p class="text-sm text-slate-500">Ringkasan kehadiran siswa hari ini.</p>
+        <div class="mb-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Dashboard</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Ringkasan kehadiran siswa hari ini.</p>
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-          <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-medium text-slate-500 uppercase">Total Siswa</p>
-              <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-users text-sm"></i></span>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
+          <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase truncate">Total Siswa</p>
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-users text-xs sm:text-sm"></i></span>
             </div>
             <h3 id="stat-total" class="text-2xl sm:text-3xl font-bold text-slate-900">0</h3>
           </div>
-          <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-medium text-slate-500 uppercase">Hadir</p>
-              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-circle-check text-sm"></i></span>
+          <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase truncate">Hadir</p>
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-circle-check text-xs sm:text-sm"></i></span>
             </div>
             <h3 id="stat-hadir" class="text-2xl sm:text-3xl font-bold text-emerald-600">0</h3>
           </div>
-          <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-medium text-slate-500 uppercase">Terlambat</p>
-              <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-clock text-sm"></i></span>
+          <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase truncate">Terlambat</p>
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-clock text-xs sm:text-sm"></i></span>
             </div>
             <h3 id="stat-terlambat" class="text-2xl sm:text-3xl font-bold text-amber-600">0</h3>
           </div>
-          <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-medium text-slate-500 uppercase">Belum Hadir</p>
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-user-clock text-sm"></i></span>
+          <div class="bg-white p-3.5 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <p class="text-[11px] sm:text-xs font-medium text-slate-500 uppercase truncate">Belum Hadir</p>
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-user-clock text-xs sm:text-sm"></i></span>
             </div>
             <h3 id="stat-belum" class="text-2xl sm:text-3xl font-bold text-rose-600">0</h3>
           </div>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
-          <h3 class="font-bold text-slate-900 mb-3">Aktivitas Presensi Terbaru</h3>
-          <div class="overflow-x-auto rounded-xl border border-slate-100">
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
+          <h3 class="font-bold text-slate-900 mb-3 text-sm sm:text-base">Aktivitas Presensi Terbaru</h3>
+
+          <!-- TAMPILAN HP (CARD — TANPA GESER KIRI KANAN) -->
+          <div id="cards-recent" class="md:hidden space-y-2.5"></div>
+
+          <!-- TAMPILAN DESKTOP (TABLE) -->
+          <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
                 <tr>
@@ -191,54 +205,59 @@
 
       <!-- ADMIN & PEGAWAI: SCAN WAJAH -->
       <section id="tab-scan" class="hidden max-w-2xl mx-auto">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-7 text-center">
-          <h2 class="text-xl font-bold text-slate-900 mb-1">Scan Wajah Siswa</h2>
-          <p class="text-sm text-slate-500 mb-5">Arahkan wajah siswa ke kamera. Jika terverifikasi, kehadiran siswa otomatis tercatat.</p>
-          <div class="relative w-full max-w-md mx-auto aspect-video bg-slate-900 rounded-2xl overflow-hidden mb-5 shadow-inner">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-7 text-center">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Scan Wajah Siswa</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4">Arahkan wajah siswa ke kamera. Jika terverifikasi, kehadiran otomatis tercatat.</p>
+          <div class="relative w-full max-w-md mx-auto aspect-video bg-slate-900 rounded-2xl overflow-hidden mb-4 shadow-inner">
             <video id="video-scan" autoplay muted playsinline class="w-full h-full object-cover"></video>
-            <div id="scan-status-badge" class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-sm text-white text-xs px-4 py-1.5 rounded-full whitespace-nowrap">
+            <div id="scan-status-badge" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-sm text-white text-[11px] sm:text-xs px-3.5 py-1.5 rounded-full whitespace-nowrap max-w-[90%] truncate">
               Kamera belum aktif
             </div>
           </div>
-          <div class="flex flex-wrap justify-center gap-3">
-            <button type="button" onclick="startAdminScanFace()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium shadow-sm transition">
+          <div class="grid grid-cols-1 sm:flex sm:justify-center gap-2.5">
+            <button type="button" onclick="startAdminScanFace()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium shadow-sm transition text-sm">
               <i class="fa-solid fa-camera mr-2"></i>Mulai Scan Wajah
             </button>
-            <button type="button" onclick="stopAdminScan()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-medium transition">
+            <button type="button" onclick="stopAdminScan()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-medium transition text-sm">
               Hentikan Kamera
             </button>
           </div>
-          <div id="scan-result" class="mt-4 p-4 rounded-xl hidden text-sm"></div>
+          <div id="scan-result" class="mt-4 p-3.5 rounded-xl hidden text-sm"></div>
         </div>
       </section>
 
       <!-- ADMIN & PEGAWAI: LAPORAN (DENGAN FILTER KELAS) -->
       <section id="tab-laporan" class="hidden">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 mb-4">
             <div>
-              <h2 class="text-xl font-bold text-slate-900">Laporan Kehadiran</h2>
-              <p class="text-sm text-slate-500">Filter berdasarkan periode dan kelas, lalu export ke PDF.</p>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Laporan Kehadiran</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Filter periode & kelas, lalu export ke PDF.</p>
             </div>
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-              <select id="lap-tipe" onchange="updateFilterInput()" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
+              <select id="lap-tipe" onchange="updateFilterInput()" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="harian">Rekap Harian</option>
                 <option value="bulanan">Rekap Bulanan</option>
               </select>
-              <input type="date" id="lap-filter-date" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
-              <input type="month" id="lap-filter-month" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500 hidden">
-              <select id="lap-filter-kelas" onchange="loadLaporan()" class="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
+              <input type="date" id="lap-filter-date" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
+              <input type="month" id="lap-filter-month" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500 hidden">
+              <select id="lap-filter-kelas" onchange="loadLaporan()" class="col-span-2 sm:col-span-1 w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-slate-50 outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="SEMUA">Semua Kelas</option>
               </select>
-              <button type="button" onclick="loadLaporan()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition">
+              <button type="button" onclick="loadLaporan()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                 <i class="fa-solid fa-filter mr-1.5"></i>Tampilkan
               </button>
-              <button type="button" onclick="exportPDF()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition">
+              <button type="button" onclick="exportPDF()" class="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                 <i class="fa-solid fa-file-pdf mr-1.5"></i>Export PDF
               </button>
             </div>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-100">
+
+          <!-- TAMPILAN HP (CARD) -->
+          <div id="cards-laporan" class="md:hidden space-y-2.5"></div>
+
+          <!-- TAMPILAN DESKTOP (TABLE) -->
+          <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
                 <tr>
@@ -258,22 +277,27 @@
 
       <!-- ADMIN: KELOLA DATA SISWA -->
       <section id="tab-siswa" class="hidden">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-          <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
             <div>
-              <h2 class="text-xl font-bold text-slate-900">Kelola Data Siswa</h2>
-              <p class="text-sm text-slate-500">Tambah, edit, import CSV, dan rekam wajah siswa.</p>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Kelola Data Siswa</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Tambah, edit, import CSV, dan rekam wajah siswa.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openModalImport()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition">
+            <div class="grid grid-cols-2 sm:flex gap-2">
+              <button type="button" onclick="openModalImport()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                 <i class="fa-solid fa-file-import mr-1.5"></i>Import CSV
               </button>
-              <button type="button" onclick="openModalSiswa()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition">
+              <button type="button" onclick="openModalSiswa()" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                 <i class="fa-solid fa-plus mr-1.5"></i>Tambah Siswa
               </button>
             </div>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-100">
+
+          <!-- TAMPILAN HP (CARD) -->
+          <div id="cards-siswa" class="md:hidden space-y-2.5"></div>
+
+          <!-- TAMPILAN DESKTOP (TABLE) -->
+          <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
                 <tr>
@@ -292,17 +316,22 @@
 
       <!-- ADMIN: KELOLA AKUN PEGAWAI -->
       <section id="tab-pegawai" class="hidden">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-          <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-4">
             <div>
-              <h2 class="text-xl font-bold text-slate-900">Kelola Akun Pegawai</h2>
-              <p class="text-sm text-slate-500">Buat akun khusus pegawai (selain Admin) untuk melakukan scan wajah dan melihat laporan.</p>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">Kelola Akun Pegawai</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Buat akun khusus pegawai (selain Admin) untuk scan wajah & laporan.</p>
             </div>
-            <button type="button" onclick="openModalPegawai()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition">
+            <button type="button" onclick="openModalPegawai()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
               <i class="fa-solid fa-user-plus mr-1.5"></i>Tambah Pegawai
             </button>
           </div>
-          <div class="overflow-x-auto rounded-xl border border-slate-100">
+
+          <!-- TAMPILAN HP (CARD) -->
+          <div id="cards-pegawai" class="md:hidden space-y-2.5"></div>
+
+          <!-- TAMPILAN DESKTOP (TABLE) -->
+          <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
                 <tr>
@@ -320,26 +349,26 @@
 
       <!-- ADMIN: PENGATURAN -->
       <section id="tab-pengaturan" class="hidden max-w-2xl">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-          <h2 class="text-xl font-bold text-slate-900 mb-4">Pengaturan Lembaga</h2>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-4">Pengaturan Lembaga</h2>
           <form onsubmit="handleSaveSettings(event)" class="space-y-4">
             <div>
               <label class="block text-sm font-medium mb-1">Nama Lembaga</label>
-              <input type="text" id="set-nama" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+              <input type="text" id="set-nama" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
             <div>
               <label class="block text-sm font-medium mb-1">Alamat</label>
-              <textarea id="set-alamat" rows="2" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+              <textarea id="set-alamat" rows="2" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 text-sm"></textarea>
             </div>
             <div>
               <label class="block text-sm font-medium mb-1">URL Logo</label>
-              <input type="url" id="set-logo" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500" placeholder="https://...">
+              <input type="url" id="set-logo" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="https://...">
             </div>
             <div>
               <label class="block text-sm font-medium mb-1">Batas Jam Terlambat</label>
-              <input type="time" id="set-jam" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+              <input type="time" id="set-jam" required class="w-full border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-medium transition">
+            <button type="submit" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-medium transition text-sm">
               <i class="fa-solid fa-save mr-2"></i>Simpan Pengaturan
             </button>
           </form>
@@ -347,9 +376,9 @@
       </section>
 
       <!-- MENU ABOUT -->
-      <section id="tab-about" class="hidden min-h-[75vh] flex items-center justify-center p-2">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-sm border border-slate-200/80 p-7 text-center">
-          <div class="w-28 h-28 mx-auto mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-2.5 flex items-center justify-center shadow-sm">
+      <section id="tab-about" class="hidden min-h-[70vh] flex items-center justify-center p-1 sm:p-2">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-7 text-center">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-4 rounded-2xl bg-slate-50 border border-slate-100 p-2.5 flex items-center justify-center shadow-sm">
             <img
               id="about-logo"
               src="https://elearning.smadita.sch.id/pluginfile.php/1/core_admin/logocompact/300x300/1734342262/Logo%20SMADITA%20HD%20PNG-2.png"
@@ -357,9 +386,9 @@
               class="w-full h-full object-contain"
             >
           </div>
-          <h2 class="text-2xl font-bold text-blue-600 mb-1">About</h2>
-          <p class="text-sm text-slate-500 mb-6">Presensi Face ID — SMAs Diponegoro Tumpang</p>
-          <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-5 text-left space-y-3 text-sm text-slate-700 leading-relaxed">
+          <h2 class="text-xl sm:text-2xl font-bold text-blue-600 mb-1">About</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mb-5">Presensi Face ID — SMAs Diponegoro Tumpang</p>
+          <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 sm:p-5 text-left space-y-2.5 text-sm text-slate-700 leading-relaxed">
             <p class="font-semibold text-slate-900">Di buat oleh:</p>
             <ul class="list-disc pl-5 space-y-1 text-slate-800">
               <li>Alan ridho sukses</li>
@@ -382,29 +411,29 @@
 
   <!-- MODAL TAMBAH/EDIT SISWA -->
   <div id="modal-siswa" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl">
       <h3 id="modal-siswa-title" class="text-lg font-bold mb-4">Tambah Siswa</h3>
       <form onsubmit="handleSaveSiswa(event)" class="space-y-3">
         <input type="hidden" id="siswa-id">
         <div>
           <label class="block text-sm font-medium mb-1">NIS / Username</label>
-          <input type="text" id="siswa-username" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" id="siswa-username" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Password</label>
-          <input type="text" id="siswa-password" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" id="siswa-password" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
-          <input type="text" id="siswa-nama" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" id="siswa-nama" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Kelas</label>
-          <input type="text" id="siswa-kelas" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" placeholder="Contoh: XII IPA 1">
+          <input type="text" id="siswa-kelas" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Contoh: XII IPA 1">
         </div>
         <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeModal('modal-siswa')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium">Simpan</button>
+          <button type="button" onclick="closeModal('modal-siswa')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium text-sm">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium text-sm">Simpan</button>
         </div>
       </form>
     </div>
@@ -412,29 +441,29 @@
 
   <!-- MODAL TAMBAH/EDIT PEGAWAI -->
   <div id="modal-pegawai" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl">
       <h3 id="modal-pegawai-title" class="text-lg font-bold mb-4">Tambah Akun Pegawai</h3>
       <form onsubmit="handleSavePegawai(event)" class="space-y-3">
         <input type="hidden" id="pegawai-id">
         <div>
           <label class="block text-sm font-medium mb-1">Username</label>
-          <input type="text" id="pegawai-username" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" placeholder="Contoh: guru1">
+          <input type="text" id="pegawai-username" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Contoh: guru1">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Password</label>
-          <input type="text" id="pegawai-password" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" id="pegawai-password" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
-          <input type="text" id="pegawai-nama" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+          <input type="text" id="pegawai-nama" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
         <div>
           <label class="block text-sm font-medium mb-1">Jabatan / Keterangan</label>
-          <input type="text" id="pegawai-jabatan" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" placeholder="Contoh: Guru Piket / Staf TU">
+          <input type="text" id="pegawai-jabatan" required class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Contoh: Guru Piket / Staf TU">
         </div>
         <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeModal('modal-pegawai')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium">Batal</button>
-          <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium">Simpan</button>
+          <button type="button" onclick="closeModal('modal-pegawai')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium text-sm">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium text-sm">Simpan</button>
         </div>
       </form>
     </div>
@@ -442,30 +471,30 @@
 
   <!-- MODAL REKAM WAJAH -->
   <div id="modal-face" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl text-center">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl text-center">
       <h3 class="text-lg font-bold mb-1">Rekam Wajah (Face ID)</h3>
       <p id="face-target-name" class="text-sm text-slate-500 mb-3"></p>
       <div class="relative aspect-video bg-slate-900 rounded-xl overflow-hidden mb-4">
         <video id="video-record" autoplay muted playsinline class="w-full h-full object-cover"></video>
       </div>
-      <div class="flex justify-center gap-2">
-        <button type="button" onclick="captureAndSaveFace()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-medium">
+      <div class="flex flex-wrap justify-center gap-2">
+        <button type="button" onclick="captureAndSaveFace()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl font-medium text-sm">
           <i class="fa-solid fa-camera mr-1"></i>Ambil & Simpan Wajah
         </button>
-        <button type="button" onclick="closeFaceModal()" class="bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl font-medium">Tutup</button>
+        <button type="button" onclick="closeFaceModal()" class="bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-xl font-medium text-sm">Tutup</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL IMPORT CSV -->
   <div id="modal-import" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl">
       <h3 class="text-lg font-bold mb-2">Import Data Siswa (CSV)</h3>
       <p class="text-xs text-slate-500 mb-3">Format per baris: <code>NIS,Nama,Kelas,Password</code></p>
       <textarea id="import-textarea" rows="6" class="w-full border border-slate-200 rounded-xl p-3 text-sm font-mono mb-3 outline-none focus:ring-2 focus:ring-emerald-500" placeholder="1001,Andi Pratama,X IPA 1,1001&#10;1002,Siti Aminah,X IPA 2,1002"></textarea>
       <div class="flex justify-end gap-2">
-        <button type="button" onclick="closeModal('modal-import')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium">Batal</button>
-        <button type="button" onclick="handleImport()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-medium">Import</button>
+        <button type="button" onclick="closeModal('modal-import')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium text-sm">Batal</button>
+        <button type="button" onclick="handleImport()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-medium text-sm">Import</button>
       </div>
     </div>
   </div>
@@ -503,6 +532,27 @@
     let isRecordingAttendance = false;
     let labeledDescriptorsCache = [];
 
+    // Merapikan format tanggal & waktu (mengatasi teks panjang "Sat Dec 30 1899 12:30:42 GMT+0707...")
+    function formatWaktu(val) {
+      const s = String(val ?? '').trim();
+      if (!s) return '-';
+      const match = s.match(/(\d{1,2}:\d{2}(?::\d{2})?)/);
+      if (match) return match[1];
+      return s;
+    }
+
+    function formatTanggal(val) {
+      const s = String(val ?? '').trim();
+      if (!s) return '-';
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+      return s;
+    }
+
     function escapeHtml(val) {
       return String(val ?? '')
         .replace(/&/g, '&amp;')
@@ -517,7 +567,7 @@
       const cls = status === 'Hadir'
         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
         : 'bg-amber-50 text-amber-700 border border-amber-200';
-      return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${cls}">${safe}</span>`;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${cls} whitespace-nowrap">${safe}</span>`;
     }
 
     function hasValidGsUrl() {
@@ -700,7 +750,7 @@
         const siswa = args[0] || {};
         const exists = db.presensi.find(p => p.tanggal === today && String(p.username) === String(siswa.username));
         if (exists) {
-          return { success: false, message: `${siswa.nama} (${siswa.kelas}) sudah tercatat ${exists.status} hari ini pukul ${exists.waktu}.` };
+          return { success: false, message: `${siswa.nama} (${siswa.kelas}) sudah tercatat ${exists.status} hari ini pukul ${formatWaktu(exists.waktu)}.` };
         }
         const batas = db.settings.jam_terlambat || '07:15';
         const status = hm > batas ? 'Terlambat' : 'Hadir';
@@ -934,9 +984,7 @@
       if (id === 'dashboard') loadDashboard();
       if (id === 'siswa') loadSiswa();
       if (id === 'pegawai') loadPegawai();
-      if (id === 'laporan') {
-        populateKelasFilter().then(() => loadLaporan());
-      }
+      if (id === 'laporan') populateKelasFilter().then(() => loadLaporan());
       if (id === 'riwayat') loadRiwayat();
     }
 
@@ -981,7 +1029,7 @@
         const siswaList = await callGS('getSiswaWithFaces');
         hideLoading();
         if (!Array.isArray(siswaList) || !siswaList.length) {
-          resBox.className = 'mt-4 p-4 rounded-xl bg-amber-100 text-amber-800 text-sm';
+          resBox.className = 'mt-4 p-3.5 rounded-xl bg-amber-100 text-amber-800 text-sm';
           resBox.textContent = 'Belum ada siswa yang memiliki data wajah terdaftar. Rekam wajah siswa di menu Kelola Data Siswa.';
           resBox.classList.remove('hidden');
           return;
@@ -1042,10 +1090,10 @@
               hideLoading();
               resBox.classList.remove('hidden');
               if (res && res.success) {
-                resBox.className = 'mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium';
+                resBox.className = 'mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium';
                 resBox.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i><span>${escapeHtml(res.message)}</span>`;
               } else {
-                resBox.className = 'mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium';
+                resBox.className = 'mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium';
                 resBox.innerHTML = `<i class="fa-solid fa-circle-info mr-2"></i><span>${escapeHtml((res && res.message) || 'Tidak dapat mencatat presensi.')}</span>`;
               }
 
@@ -1078,14 +1126,29 @@
       if (badge) badge.textContent = 'Kamera belum aktif';
     }
 
+    // --- RIWAYAT SISWA (CARD HP + TABLE DESKTOP) ---
     async function loadRiwayat() {
       try {
         const list = await callGS('getRiwayatSiswa', currentUser.username);
-        const tbody = document.getElementById('table-riwayat');
-        tbody.innerHTML = Array.isArray(list) && list.length ? list.map(r => `
+        const rows = Array.isArray(list) ? list : [];
+
+        document.getElementById('cards-riwayat').innerHTML = rows.length ? rows.map(r => `
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-semibold text-slate-700"><i class="fa-regular fa-calendar mr-1 text-slate-400"></i>${escapeHtml(formatTanggal(r.tanggal))}</span>
+              ${statusBadge(r.status)}
+            </div>
+            <div class="text-xs text-slate-500 flex items-center justify-between gap-2">
+              <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(formatWaktu(r.waktu))}</span>
+              <span class="truncate">${escapeHtml(r.keterangan || '-')}</span>
+            </div>
+          </div>
+        `).join('') : '<p class="text-center text-sm text-slate-400 py-6">Belum ada riwayat presensi.</p>';
+
+        document.getElementById('table-riwayat').innerHTML = rows.length ? rows.map(r => `
           <tr>
-            <td class="p-3.5">${escapeHtml(r.tanggal)}</td>
-            <td class="p-3.5">${escapeHtml(r.waktu)}</td>
+            <td class="p-3.5">${escapeHtml(formatTanggal(r.tanggal))}</td>
+            <td class="p-3.5">${escapeHtml(formatWaktu(r.waktu))}</td>
             <td class="p-3.5">${statusBadge(r.status)}</td>
             <td class="p-3.5">${escapeHtml(r.keterangan)}</td>
           </tr>
@@ -1095,6 +1158,7 @@
       }
     }
 
+    // --- DASHBOARD (CARD HP + TABLE DESKTOP) ---
     async function loadDashboard() {
       try {
         const s = await callGS('getDashboardStats');
@@ -1105,10 +1169,27 @@
         document.getElementById('stat-belum').textContent = s.belumHadir ?? 0;
 
         const recent = Array.isArray(s.recent) ? s.recent : [];
+
+        document.getElementById('cards-recent').innerHTML = recent.length ? recent.map(r => `
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <div class="min-w-0">
+                <p class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(r.nama)}</p>
+                <p class="text-xs text-slate-500">${escapeHtml(r.kelas)}</p>
+              </div>
+              ${statusBadge(r.status)}
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 mt-2 border-t border-slate-200/60">
+              <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(formatTanggal(r.tanggal))}</span>
+              <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(formatWaktu(r.waktu))}</span>
+            </div>
+          </div>
+        `).join('') : '<p class="text-center text-sm text-slate-400 py-6">Belum ada data presensi.</p>';
+
         document.getElementById('table-recent').innerHTML = recent.length ? recent.map(r => `
           <tr>
-            <td class="p-3.5">${escapeHtml(r.tanggal)}</td>
-            <td class="p-3.5">${escapeHtml(r.waktu)}</td>
+            <td class="p-3.5">${escapeHtml(formatTanggal(r.tanggal))}</td>
+            <td class="p-3.5">${escapeHtml(formatWaktu(r.waktu))}</td>
             <td class="p-3.5 font-medium text-slate-900">${escapeHtml(r.nama)}</td>
             <td class="p-3.5">${escapeHtml(r.kelas)}</td>
             <td class="p-3.5">${statusBadge(r.status)}</td>
@@ -1119,16 +1200,33 @@
       }
     }
 
-    // --- KELOLA PEGAWAI ---
+    // --- KELOLA PEGAWAI (CARD HP + TABLE DESKTOP) ---
     async function loadPegawai() {
       try {
         const list = await callGS('getAllPegawai');
+        const rows = Array.isArray(list) ? list : [];
         pegawaiCacheById = {};
-        if (Array.isArray(list)) {
-          list.forEach(p => { pegawaiCacheById[String(p.id)] = p; });
-        }
+        rows.forEach(p => { pegawaiCacheById[String(p.id)] = p; });
 
-        document.getElementById('table-pegawai').innerHTML = Array.isArray(list) && list.length ? list.map(p => {
+        document.getElementById('cards-pegawai').innerHTML = rows.length ? rows.map(p => {
+          const safeId = escapeHtml(p.id);
+          return `
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="min-w-0">
+                  <p class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(p.nama)}</p>
+                  <p class="text-xs text-slate-500">${escapeHtml(p.jabatan)} • <span class="font-mono">${escapeHtml(p.username)}</span></p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-200/60">
+                <button type="button" onclick="editPegawaiById('${safeId}')" class="flex-1 bg-amber-50 text-amber-700 border border-amber-200 py-1.5 rounded-lg text-xs font-medium"><i class="fa-solid fa-pen mr-1"></i>Edit</button>
+                <button type="button" onclick="hapusPegawai('${safeId}')" class="flex-1 bg-rose-50 text-rose-700 border border-rose-200 py-1.5 rounded-lg text-xs font-medium"><i class="fa-solid fa-trash mr-1"></i>Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="text-center text-sm text-slate-400 py-6">Belum ada akun pegawai.</p>';
+
+        document.getElementById('table-pegawai').innerHTML = rows.length ? rows.map(p => {
           const safeId = escapeHtml(p.id);
           return `
             <tr>
@@ -1207,16 +1305,35 @@
       }
     }
 
-    // --- KELOLA SISWA ---
+    // --- KELOLA SISWA (CARD HP + TABLE DESKTOP) ---
     async function loadSiswa() {
       try {
         const list = await callGS('getAllSiswa');
+        const rows = Array.isArray(list) ? list : [];
         siswaCacheById = {};
-        if (Array.isArray(list)) {
-          list.forEach(s => { siswaCacheById[String(s.id)] = s; });
-        }
+        rows.forEach(s => { siswaCacheById[String(s.id)] = s; });
 
-        document.getElementById('table-siswa').innerHTML = Array.isArray(list) && list.length ? list.map(s => {
+        document.getElementById('cards-siswa').innerHTML = rows.length ? rows.map(s => {
+          const safeId = escapeHtml(s.id);
+          return `
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="min-w-0">
+                  <p class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(s.nama)}</p>
+                  <p class="text-xs text-slate-500">${escapeHtml(s.kelas)} • <span class="font-mono">${escapeHtml(s.username)}</span></p>
+                </div>
+                ${s.hasFace ? '<span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full whitespace-nowrap">Face ID OK</span>' : '<span class="text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full whitespace-nowrap">Belum</span>'}
+              </div>
+              <div class="flex items-center gap-1.5 pt-2 border-t border-slate-200/60">
+                <button type="button" onclick="openFaceModalById('${safeId}')" class="flex-1 bg-indigo-50 text-indigo-700 border border-indigo-200 py-1.5 rounded-lg text-xs font-medium"><i class="fa-solid fa-camera mr-1"></i>Wajah</button>
+                <button type="button" onclick="editSiswaById('${safeId}')" class="bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg text-xs font-medium"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" onclick="hapusSiswa('${safeId}')" class="bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg text-xs font-medium"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="text-center text-sm text-slate-400 py-6">Belum ada data siswa.</p>';
+
+        document.getElementById('table-siswa').innerHTML = rows.length ? rows.map(s => {
           const safeId = escapeHtml(s.id);
           return `
             <tr>
@@ -1384,7 +1501,7 @@
       }
     }
 
-    // --- LAPORAN & FILTER KELAS ---
+    // --- LAPORAN & FILTER KELAS (CARD HP + TABLE DESKTOP) ---
     function updateFilterInput() {
       const tipe = document.getElementById('lap-tipe').value;
       document.getElementById('lap-filter-date').classList.toggle('hidden', tipe !== 'harian');
@@ -1430,7 +1547,6 @@
         hideLoading();
         lastLaporanData = Array.isArray(list) ? list : [];
 
-        // Tambahkan kelas baru jika ada dari data laporan
         const select = document.getElementById('lap-filter-kelas');
         const existing = new Set(Array.from(select.options).map(o => o.value));
         lastLaporanData.forEach(r => {
@@ -1444,10 +1560,26 @@
           }
         });
 
+        document.getElementById('cards-laporan').innerHTML = lastLaporanData.length ? lastLaporanData.map(r => `
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <div class="min-w-0">
+                <p class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(r.nama)}</p>
+                <p class="text-xs text-slate-500">${escapeHtml(r.kelas)} • NIS: ${escapeHtml(r.username)}</p>
+              </div>
+              ${statusBadge(r.status)}
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 mt-2 border-t border-slate-200/60">
+              <span><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(formatTanggal(r.tanggal))}</span>
+              <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(formatWaktu(r.waktu))}</span>
+            </div>
+          </div>
+        `).join('') : '<p class="text-center text-sm text-slate-400 py-6">Tidak ada data pada periode/kelas ini.</p>';
+
         document.getElementById('table-laporan').innerHTML = lastLaporanData.length ? lastLaporanData.map(r => `
           <tr>
-            <td class="p-3.5">${escapeHtml(r.tanggal)}</td>
-            <td class="p-3.5">${escapeHtml(r.waktu)}</td>
+            <td class="p-3.5">${escapeHtml(formatTanggal(r.tanggal))}</td>
+            <td class="p-3.5">${escapeHtml(formatWaktu(r.waktu))}</td>
             <td class="p-3.5 font-mono text-xs">${escapeHtml(r.username)}</td>
             <td class="p-3.5 font-medium text-slate-900">${escapeHtml(r.nama)}</td>
             <td class="p-3.5">${escapeHtml(r.kelas)}</td>
@@ -1483,7 +1615,14 @@
       if (alamat) doc.text(alamat, 14, 21);
       doc.text(`Laporan Kehadiran (${tipe}) - ${kelasLabel}`, 14, alamat ? 28 : 22);
 
-      const rows = lastLaporanData.map(r => [r.tanggal, r.waktu, r.username, r.nama, r.kelas, r.status]);
+      const rows = lastLaporanData.map(r => [
+        formatTanggal(r.tanggal),
+        formatWaktu(r.waktu),
+        r.username,
+        r.nama,
+        r.kelas,
+        r.status
+      ]);
       doc.autoTable({
         startY: alamat ? 34 : 28,
         head: [['Tanggal', 'Waktu', 'NIS', 'Nama', 'Kelas', 'Status']],
