@@ -121,10 +121,8 @@
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Daftar kehadiran Anda yang telah diverifikasi melalui Scan Wajah.</p>
           </div>
 
-          <!-- TAMPILAN HP (CARD) -->
           <div id="cards-riwayat" class="md:hidden space-y-2.5"></div>
 
-          <!-- TAMPILAN DESKTOP (TABLE) -->
           <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-slate-600 uppercase text-xs">
@@ -182,10 +180,8 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
           <h3 class="font-bold text-slate-900 mb-3 text-sm sm:text-base">Aktivitas Presensi Terbaru</h3>
 
-          <!-- TAMPILAN HP (CARD — TANPA GESER KIRI KANAN) -->
           <div id="cards-recent" class="md:hidden space-y-2.5"></div>
 
-          <!-- TAMPILAN DESKTOP (TABLE) -->
           <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
@@ -203,18 +199,18 @@
         </div>
       </section>
 
-      <!-- ADMIN & PEGAWAI: SCAN WAJAH -->
+      <!-- ADMIN & PEGAWAI: SCAN WAJAH (KAMERA VERTIKAL) -->
       <section id="tab-scan" class="hidden max-w-2xl mx-auto">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-7 text-center">
           <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Scan Wajah Siswa</h2>
           <p class="text-xs sm:text-sm text-slate-500 mb-4">Arahkan wajah siswa ke kamera. Jika terverifikasi, kehadiran otomatis tercatat.</p>
-          <div class="relative w-full max-w-md mx-auto aspect-video bg-slate-900 rounded-2xl overflow-hidden mb-4 shadow-inner">
+          <div class="relative w-full max-w-[270px] sm:max-w-[300px] mx-auto aspect-[3/4] bg-slate-900 rounded-2xl overflow-hidden mb-4 shadow-inner">
             <video id="video-scan" autoplay muted playsinline class="w-full h-full object-cover"></video>
-            <div id="scan-status-badge" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-sm text-white text-[11px] sm:text-xs px-3.5 py-1.5 rounded-full whitespace-nowrap max-w-[90%] truncate">
+            <div id="scan-status-badge" class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/70 backdrop-blur-sm text-white text-[11px] sm:text-xs px-3.5 py-1.5 rounded-full whitespace-nowrap max-w-[90%] truncate">
               Kamera belum aktif
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:flex sm:justify-center gap-2.5">
+          <div class="grid grid-cols-1 sm:flex sm:justify-center gap-2.5 max-w-[300px] sm:max-w-none mx-auto">
             <button type="button" onclick="startAdminScanFace()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium shadow-sm transition text-sm">
               <i class="fa-solid fa-camera mr-2"></i>Mulai Scan Wajah
             </button>
@@ -222,7 +218,7 @@
               Hentikan Kamera
             </button>
           </div>
-          <div id="scan-result" class="mt-4 p-3.5 rounded-xl hidden text-sm"></div>
+          <div id="scan-result" class="mt-4 p-3.5 rounded-xl hidden text-sm max-w-md mx-auto"></div>
         </div>
       </section>
 
@@ -253,10 +249,8 @@
             </div>
           </div>
 
-          <!-- TAMPILAN HP (CARD) -->
           <div id="cards-laporan" class="md:hidden space-y-2.5"></div>
 
-          <!-- TAMPILAN DESKTOP (TABLE) -->
           <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
@@ -293,10 +287,8 @@
             </div>
           </div>
 
-          <!-- TAMPILAN HP (CARD) -->
           <div id="cards-siswa" class="md:hidden space-y-2.5"></div>
 
-          <!-- TAMPILAN DESKTOP (TABLE) -->
           <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
@@ -327,10 +319,8 @@
             </button>
           </div>
 
-          <!-- TAMPILAN HP (CARD) -->
           <div id="cards-pegawai" class="md:hidden space-y-2.5"></div>
 
-          <!-- TAMPILAN DESKTOP (TABLE) -->
           <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-100">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-xs uppercase text-slate-600">
@@ -469,12 +459,12 @@
     </div>
   </div>
 
-  <!-- MODAL REKAM WAJAH -->
+  <!-- MODAL REKAM WAJAH (KAMERA VERTIKAL) -->
   <div id="modal-face" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden p-4">
     <div class="bg-white w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl text-center">
       <h3 class="text-lg font-bold mb-1">Rekam Wajah (Face ID)</h3>
       <p id="face-target-name" class="text-sm text-slate-500 mb-3"></p>
-      <div class="relative aspect-video bg-slate-900 rounded-xl overflow-hidden mb-4">
+      <div class="relative w-full max-w-[250px] sm:max-w-[270px] mx-auto aspect-[3/4] bg-slate-900 rounded-xl overflow-hidden mb-4">
         <video id="video-record" autoplay muted playsinline class="w-full h-full object-cover"></video>
       </div>
       <div class="flex flex-wrap justify-center gap-2">
@@ -532,7 +522,6 @@
     let isRecordingAttendance = false;
     let labeledDescriptorsCache = [];
 
-    // Merapikan format tanggal & waktu (mengatasi teks panjang "Sat Dec 30 1899 12:30:42 GMT+0707...")
     function formatWaktu(val) {
       const s = String(val ?? '').trim();
       if (!s) return '-';
@@ -988,22 +977,29 @@
       if (id === 'riwayat') loadRiwayat();
     }
 
-    async function startCamera(videoId) {
-      stopCamera(videoId);
-      const constraints = { video: { facingMode: 'user' } };
+    async function requestVerticalStream() {
+      const preferred = { video: { facingMode: 'user', aspectRatio: { ideal: 3 / 4 } } };
+      const fallback = { video: { facingMode: 'user' } };
+
       if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        const stream = await navigator.mediaDevices.getUserMedia(constraints);
-        document.getElementById(videoId).srcObject = stream;
-        return;
+        try {
+          return await navigator.mediaDevices.getUserMedia(preferred);
+        } catch (e) {
+          return await navigator.mediaDevices.getUserMedia(fallback);
+        }
       }
+
       const legacy = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
       if (!legacy) throw new Error('Browser tidak mendukung akses kamera.');
-      await new Promise((resolve, reject) => {
-        legacy.call(navigator, constraints, stream => {
-          document.getElementById(videoId).srcObject = stream;
-          resolve();
-        }, reject);
+      return await new Promise((resolve, reject) => {
+        legacy.call(navigator, fallback, resolve, reject);
       });
+    }
+
+    async function startCamera(videoId) {
+      stopCamera(videoId);
+      const stream = await requestVerticalStream();
+      document.getElementById(videoId).srcObject = stream;
     }
 
     function stopCamera(videoId) {
@@ -1126,7 +1122,6 @@
       if (badge) badge.textContent = 'Kamera belum aktif';
     }
 
-    // --- RIWAYAT SISWA (CARD HP + TABLE DESKTOP) ---
     async function loadRiwayat() {
       try {
         const list = await callGS('getRiwayatSiswa', currentUser.username);
@@ -1158,7 +1153,6 @@
       }
     }
 
-    // --- DASHBOARD (CARD HP + TABLE DESKTOP) ---
     async function loadDashboard() {
       try {
         const s = await callGS('getDashboardStats');
@@ -1200,7 +1194,6 @@
       }
     }
 
-    // --- KELOLA PEGAWAI (CARD HP + TABLE DESKTOP) ---
     async function loadPegawai() {
       try {
         const list = await callGS('getAllPegawai');
@@ -1305,7 +1298,6 @@
       }
     }
 
-    // --- KELOLA SISWA (CARD HP + TABLE DESKTOP) ---
     async function loadSiswa() {
       try {
         const list = await callGS('getAllSiswa');
@@ -1501,7 +1493,6 @@
       }
     }
 
-    // --- LAPORAN & FILTER KELAS (CARD HP + TABLE DESKTOP) ---
     function updateFilterInput() {
       const tipe = document.getElementById('lap-tipe').value;
       document.getElementById('lap-filter-date').classList.toggle('hidden', tipe !== 'harian');
